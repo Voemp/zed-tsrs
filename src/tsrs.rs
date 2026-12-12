@@ -480,13 +480,15 @@ mod tests {
     #[test]
     fn builds_initialization_options_with_overrides() {
         let opts = build_initialization_options(Some(json!({
-            "logVerbosity": "verbose"
+            "logVerbosity": "verbose",
+            "runExternalCode": true
         })));
         assert_eq!(
             opts["codeLensShowLocationsCommandName"],
             json!("editor.action.showReferences")
         );
         assert_eq!(opts["logVerbosity"], json!("verbose"));
+        assert_eq!(opts["runExternalCode"], json!(true));
     }
 
     #[test]
